@@ -3,13 +3,16 @@ import { PrimaryColor } from './stockAnalysisDashboard'
 import numabbr from 'numabbr'
 
 const NumberDisplay = styled.div`
-color: ${PrimaryColor};
-font-size: 12px;
+    color: ${PrimaryColor};
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
 `
 
 const LabelDisplay = styled.div`
-font-weight: bold;
-font-size:8px
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 500;
 `
 
 const NumberStatContainer = styled.div`
@@ -17,12 +20,13 @@ const NumberStatContainer = styled.div`
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+    gap: 6px;
     flex: 1;
 `
 
-function NumberStat({value, label, center = false}:{value: number, label: string, center?: boolean}) {
+function NumberStat({ value, label, center = false }: { value: number, label: string, center?: boolean }) {
     return (
-        <NumberStatContainer style={{alignItems: center ? 'center' : 'flex-start'}}>
+        <NumberStatContainer style={{ alignItems: center ? 'center' : 'flex-start' }}>
             <NumberDisplay><div>{numabbr(value)}</div></NumberDisplay>
             <LabelDisplay><div>{label}</div></LabelDisplay>
         </NumberStatContainer>

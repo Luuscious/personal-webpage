@@ -1,12 +1,12 @@
 import styled from 'styled-components'
 
 
-export async function analyzeStock(stockSymbolToAnalyze: string){
-    if (stockSymbolToAnalyze.length == 0){
+export async function analyzeStock(stockSymbolToAnalyze: string) {
+    if (stockSymbolToAnalyze.length == 0) {
         alert("you must put in a ticker symbol before running the analysis")
         return
     }
-    
+
     const url = 'http://127.0.0.1:5000/analyze-stock/' + stockSymbolToAnalyze
 
     const response = await fetch(url)
@@ -40,7 +40,6 @@ export const VerticalAlignContent = styled.div`
 export const DashboardGridContainer = styled.div`
     width: 80%;
     margin: 0 auto;
-    border: solid 1px red;
 `
 
 export const DashboardGridContent = styled.div`

@@ -1,51 +1,48 @@
 import { useState } from 'react'
 // import './App.css'
-import { analyzeStock,
-         VerticalAlignContainer,
-         VerticalAlignContent,
-         DashboardGridContainer
-        } from "./stockAnalysisDashboard"
+import {
+    analyzeStock,
+    VerticalAlignContainer,
+    VerticalAlignContent,
+    DashboardGridContainer
+} from "./stockAnalysisDashboard"
 import { DNA } from 'react-loader-spinner'
 import './stockAnalysisDashboard.css'
 import DashboardGrid from './dashboardgrid'
-
+import './dashboard.css'
 
 function stockAnalysisDashboard() {
-const [stockData, setStockData] = useState()
-const [stockSymbol, setStockSymbol] = useState('');
-const [isLoading, setIsLoading] = useState(false)
-const [gotData, setGotData] = useState(false)
+    const [stockData, setStockData] = useState<any>(undefined)
+    const [stockSymbol, setStockSymbol] = useState('');
+    const [isLoading, setIsLoading] = useState(false)
+    const [gotData, setGotData] = useState(false)
 
-function goBack(){
-    setGotData(false)
-    setIsLoading(false)
-}
+    function goBack() {
+        setGotData(false)
+        setIsLoading(false)
+    }
 
     async function runStockAnalysis() {
         setIsLoading(true)
         const gotStockData = await analyzeStock(stockSymbol)
-        if (gotStockData){
+        if (gotStockData) {
             setStockData(gotStockData)
             setGotData(true)
             setIsLoading(false)
-        }  else{
+        } else {
             goBack()
-        }  
+        }
     }
 
     if (gotData) {
         return (
-            <VerticalAlignContainer>
+            <VerticalAlignContainer className="dashboard-page">
                 <VerticalAlignContent>
-                    <DashboardGridContainer>
+                    <DashboardGridContainer className="dashboard-shell">
                         <div>
-                            <div onClick={() => goBack()}>Back</div>
-                            <div>
-                                <DashboardGrid
-                                    stockData={stockData}
-                                ></DashboardGrid>
-                                {/* {JSON.stringify(stockData)} */}
-                            </div>
+                            <div onClick={goBack}>Back</div>
+                            <h1>{stockData.basicInfo.longName}</h1>
+                            <DashboardGrid stockData={stockData} />
                         </div>
                     </DashboardGridContainer>
                 </VerticalAlignContent>
@@ -53,41 +50,50 @@ function goBack(){
         )
     }
 
-  return (
-    <VerticalAlignContainer>
-        <VerticalAlignContent>
-            <h1>Get started with Stock Analysis</h1>
-            <div>
-                <div id="stock-analysis-dashboard-title">STOCK ANALYSIS DASHBOARD</div>
-                {isLoading ? (
+
+    return (
+        <VerticalAlignContainer className="welcome-section">
+            <VerticalAlignContent>
+                <div className="welcome-hero">
+                    <h1>Get started with Stock Analysis</h1>
+
                     <div>
-                        <DNA
-                            visible={true}
-                            height="80"
-                            width="80"
-                            ariaLabel="dna-loading"
-                            wrapperStyle={{}}
-                            wrapperClass="dna-wrapper"
-                            />
-                    </div>
-                ) : (
-                    <div>
-                        <div id="stock-analysis-dashboard-subtitle">
-                            Put in a Stock symbol you would like to analyze(e.g MSFT)
+                        <div id="stock-analysis-dashboard-title">
+                            STOCK ANALYSIS DASHBOARD
                         </div>
-                
-                        <input
-                        value={stockSymbol}
-                        onChange={e => setStockSymbol(e.target.value)}
-                        ></input>
-                        <button className="stock-analysis-dashboard-button" onClick={() => runStockAnalysis()}
-                        >Analyze</button>
+
+                        {isLoading ? (
+                            <DNA
+                                visible={true}
+                                height="80"
+                                width="80"
+                                ariaLabel="dna-loading"
+                                wrapperClass="dna-wrapper"
+                            />
+                        ) : (
+                            <div>
+                                <div id="stock-analysis-dashboard-subtitle">
+                                    Put in a Stock symbol you would like to analyze(e.g MSFT)
+                                </div>
+
+                                <input
+                                    value={stockSymbol}
+                                    onChange={e => setStockSymbol(e.target.value)}
+                                />
+
+                                <button
+                                    className="stock-analysis-dashboard-button"
+                                    onClick={runStockAnalysis}
+                                >
+                                    Analyze
+                                </button>
+                            </div>
+                        )}
                     </div>
-                )}
-            </div>
-        </VerticalAlignContent>
-    </VerticalAlignContainer>
-  )
+                </div>
+            </VerticalAlignContent>
+        </VerticalAlignContainer>
+    )
 }
 
 export default stockAnalysisDashboard

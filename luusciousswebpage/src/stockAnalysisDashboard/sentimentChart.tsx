@@ -28,18 +28,22 @@ const ChartLayout = styled.div`
     width: 100%;
     height: 100%;
     gap: 10px;
+    overflow: hidden;
 `;
 
 const ChartContainer = styled.div`
     flex: 6;
     min-width: 0;
-    height: 160px;
+    height: 100%;
     position: relative;
 `;
 
 const NewsAnalysis = styled.div`
     flex: 4;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 `;
 
 export default function SentimentChart({
@@ -91,15 +95,15 @@ export default function SentimentChart({
                 />
             </ChartContainer>
             <NewsAnalysis>
-                <div style={{marginBottom: '25px'}}>News Text Analysis</div>
-                <div style={{height: '35px'}}>
+                <div className="dashboard-section-title">News Text Analysis</div>
+                <div style={{ height: '35px' }}>
                     <NumberStat value={newsTextAnalysis.metadata.sentencesAnalyzed}
-                                label='Sentences Analyzed'>
+                        label='Sentences Analyzed'>
                     </NumberStat>
                 </div>
-                <div style={{height: '35px'}}>
+                <div style={{ height: '35px' }}>
                     <NumberStat value={newsTextAnalysis.metadata.wordAnalyzed}
-                                label='Word Analyzed'>
+                        label='Word Analyzed'>
                     </NumberStat>
                 </div>
             </NewsAnalysis>

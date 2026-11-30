@@ -56,7 +56,7 @@ export default function NewsLinks({
 
     return (
         <NewsContainer>
-            <div>In the News</div>
+            <div className="dashboard-section-title">In the News</div>
             <div>
                 {displayedNews.map((news, index) => (
                     <NewsLink
