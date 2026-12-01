@@ -9,7 +9,19 @@ import SentimentChart from "./sentimentChart";
 
 function DashboardGrid({ stockData }: { stockData: any }) {
     useEffect(() => {
-        GridStack.init();
+        GridStack.init({
+            column: 12,
+            columnOpts: {
+                breakpoints: [
+                    { w: 768, c: 6 },
+                    { w: 480, c: 1 }
+                ],
+                layout: 'moveScale'
+            },
+            cellHeight: '70',
+            margin: 10,
+            animate: true
+        });
     }, []);
 
     return (
@@ -101,6 +113,7 @@ function DashboardGrid({ stockData }: { stockData: any }) {
                 <div className="grid-stack-item" gs-w="2" gs-h="2">
                     <DashboardGridContent className="grid-stack-item-content">
                         <a
+                            className="word-cloud-link"
                             href={stockData.wordCloudUrl}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -113,6 +126,8 @@ function DashboardGrid({ stockData }: { stockData: any }) {
                                     width: '100%',
                                     height: '100%',
                                     objectFit: 'contain',
+                                    objectPosition: 'center',
+                                    display: 'block',
                                     cursor: 'pointer'
                                 }}
                             />

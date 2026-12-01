@@ -16,6 +16,7 @@ function stockAnalysisDashboard() {
     const [stockSymbol, setStockSymbol] = useState('');
     const [isLoading, setIsLoading] = useState(false)
     const [gotData, setGotData] = useState(false)
+    const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
     function goBack() {
         setGotData(false)
@@ -36,12 +37,24 @@ function stockAnalysisDashboard() {
 
     if (gotData) {
         return (
-            <VerticalAlignContainer className="dashboard-page">
+            <VerticalAlignContainer className={`dashboard-page ${theme}-theme`}>
                 <VerticalAlignContent>
                     <DashboardGridContainer className="dashboard-shell">
                         <div>
-                            <div onClick={goBack}>Back</div>
-                            <h1>{stockData.basicInfo.longName}</h1>
+                            <div className="dashboard-header">
+                                <div className="dashboard-heading">
+                                    <div onClick={goBack}>Back</div>
+                                    <h1>{stockData.basicInfo.longName}</h1>
+                                </div>
+
+                                <button
+                                    className="theme-toggle"
+                                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                                >
+                                    {theme === 'dark' ? '☀️' : '🌙'}
+                                </button>
+                            </div>
                             <DashboardGrid stockData={stockData} />
                         </div>
                     </DashboardGridContainer>

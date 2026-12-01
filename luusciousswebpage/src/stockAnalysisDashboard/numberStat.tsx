@@ -1,16 +1,16 @@
 import styled from 'styled-components'
-import { PrimaryColor } from './stockAnalysisDashboard'
+// import { PrimaryColor } from './stockAnalysisDashboard'
 import numabbr from 'numabbr'
 
 const NumberDisplay = styled.div`
-    color: ${PrimaryColor};
+    color: var(--text-primary);
     font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.5px;
 `
 
 const LabelDisplay = styled.div`
-    color: #94a3b8;
+    color: var(--text-secondary);
     font-size: 9px;
     font-weight: 500;
 `
