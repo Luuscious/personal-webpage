@@ -70,26 +70,25 @@ function stockAnalysisDashboard() {
                 <div className="welcome-hero">
                     <h1>Get started with Stock Analysis</h1>
 
-                    <div>
-                        <div id="stock-analysis-dashboard-title">
-                            STOCK ANALYSIS DASHBOARD
-                        </div>
+                    {isLoading ? (
+                        <DNA
+                            visible={true}
+                            height="80"
+                            width="80"
+                            ariaLabel="dna-loading"
+                            wrapperClass="dna-wrapper"
+                        />
+                    ) : (
+                        <div className="welcome-content">
+                            <p className="welcome-subtitle">
+                                Enter a stock symbol to explore its performance and insights.
+                            </p>
 
-                        {isLoading ? (
-                            <DNA
-                                visible={true}
-                                height="80"
-                                width="80"
-                                ariaLabel="dna-loading"
-                                wrapperClass="dna-wrapper"
-                            />
-                        ) : (
-                            <div>
-                                <div id="stock-analysis-dashboard-subtitle">
-                                    Put in a Stock symbol you would like to analyze(e.g MSFT)
-                                </div>
-
+                            <div className="welcome-form">
                                 <input
+                                    className="welcome-input"
+                                    type="text"
+                                    placeholder="e.g. MSFT"
                                     value={stockSymbol}
                                     onChange={e => setStockSymbol(e.target.value)}
                                 />
@@ -98,14 +97,15 @@ function stockAnalysisDashboard() {
                                     className="stock-analysis-dashboard-button"
                                     onClick={runStockAnalysis}
                                 >
-                                    Analyze
+                                    Analyze <span>→</span>
                                 </button>
                             </div>
-                        )}
-                    </div>
+                        </div>
+                    )}
                 </div>
             </VerticalAlignContent>
         </VerticalAlignContainer>
+
     )
 }
 
