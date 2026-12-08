@@ -45,6 +45,19 @@ function stockAnalysisDashboard() {
                                 <div className="dashboard-heading">
                                     <div onClick={goBack}>Back</div>
                                     <h1>{stockData.basicInfo.longName}</h1>
+                                    <span style={{
+                                        display: 'inline-block',
+                                        fontSize: '11px',
+                                        fontWeight: 700,
+                                        letterSpacing: '1px',
+                                        padding: '5px 9px',
+                                        borderRadius: '4px',
+                                        backgroundColor: '#fff3cd',
+                                        color: '#856404',
+                                        marginTop: '6px'
+                                    }}>
+                                        DEMO DATA
+                                    </span>
                                 </div>
 
                                 <button

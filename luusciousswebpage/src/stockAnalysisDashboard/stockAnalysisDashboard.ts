@@ -2,25 +2,28 @@ import styled from 'styled-components'
 
 
 export async function analyzeStock(stockSymbolToAnalyze: string) {
-    if (stockSymbolToAnalyze.length == 0) {
-        alert("you must put in a ticker symbol before running the analysis")
+    if (stockSymbolToAnalyze.trim().length === 0) {
+        alert("You must enter a ticker symbol before running the analysis")
         return
     }
 
-    const url = 'http://127.0.0.1:5000/analyze-stock/' + stockSymbolToAnalyze
+    const url = 'https://text-analysis-tool-iwxv.onrender.com/analyze-stock/' + stockSymbolToAnalyze.trim().toUpperCase()
 
-    const response = await fetch(url)
-    if (!response.ok) {
-        const error = await response.text();
-        console.error('Backend error:', error);
-        alert('There was a problem getting the analysis for your stock');
-        return;
+    try {
+        const response = await fetch(url)
+
+        if (!response.ok) {
+            throw new Error(`Backend returned ${response.status}: ${response.statusText}`)
+        }
+
+        const data = await response.json()
+        return data
+
+    } catch (error) {
+        console.error('Stock analysis failed:', error)
+        alert('Unable to retrieve stock analysis. Please check your connection and try again.')
+        return
     }
-
-    const data = await response.json()
-    console.log(data.wordCloudUrl);
-
-    return data
 }
 
 export const PrimaryColor = '#7495a8'
