@@ -1,0 +1,180 @@
+<!Doctype html>
+
+<head>
+	<link
+		href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" crossorigin src="./assets/index-BjOXx9GT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BpckW0IP.css">
+</head>
+
+<body>
+	<div class="main-section" id="title">
+		<h1>Sophia Nathan Olozulu</h1>
+		<p>Mom's BestFriend Forever</p>
+		<button class="title-section-button" onclick="makeDreamComeThrough()">Know more</button>
+	</div>
+
+	<div class="misc-section" id="about-me">
+		<div class="text-block-container">
+			<h1>About Me</h1>
+			<p class="about-me-section-description">
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+				dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+				ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+				fugiat nulla pariatur. Excepteur sint</p>
+
+			<div class="about-me-icon">
+				<a href="www.linkedin.com/in/bankole-yetunde-73467422b/" target="_blank"><i
+						class="icon fa-brands fa-square-linkedin"></i></a>
+				<a href="https://www.instagram.com/luscioustrades/" target="_blank"><i
+						class="icon fa-brands fa-instagram"></i></a>
+				<a><i class="icon fa-brands fa-twitter"></i></a>
+				<a href="mailto:bankoleyetunde1997@gmail.com" target="_blank"><i
+						class="icon fa-regular fa-envelope"></i></a>
+			</div>
+
+			<div class="about-me-download-link">
+				<a href="/documents/YETUNDE%27s%20Resume%20(updated).pdf" target="_blank">Download My CV</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="main-section" id="craps-game">
+		<div class="craps-game-title">Craps Casino Game</div>
+		<div class="craps-game-container">
+			<div id="craps-registration-pane">
+				<div>
+					Enter your Username:
+				</div>
+				<div>
+					<input class="craps-registration-input" type="text" id="craps-username-input">
+				</div>
+				<div class="craps-registration-continue" onclick="registerCrapsPlayer()">
+					continue
+				</div>
+			</div>
+			<div id="craps-main-section">
+				<div class="craps-main-section-stats">
+					<div>
+						Welcome, <span id="craps-stats-username"></span>
+					</div>
+					<div id="craps-stats-money-container">
+						$<span id="craps-stats-money"></span>
+					</div>
+					<div>
+						Rounds:<span id="craps-stats-rounds"></span>
+					</div>
+				</div>
+				<div class="craps-on-table-container">
+					<div id="craps-roll-dice-animation-container"></div>
+					<div id="dice-result">
+						<span id="dice-result-value"></span>
+					</div>
+				</div>
+				<div id="dice-container" class="craps-roll-dice-container no-select">
+					<i class="fa-solid fa-dice"></i>
+				</div>
+				<div class="craps-round-manager no-select">
+					<div class="craps-betting-grid no-select" id="craps-betting-grid">
+						<div class="craps-bet-button" id="EVEN" onclick="betEven()">
+							EVEN
+						</div>
+						<div class="craps-bet-amount-container">
+							<span class="craps-user-bet-amount-change" onclick="decreaseBet()">-</span>
+							<span id="craps-user-bet-amount">$100</span>
+							<span class="craps-user-bet-amount-change" onclick="increaseBet()">+</span>
+						</div>
+						<div class="craps-bet-button" id="ODD" onclick="betOdd()">
+							ODD
+						</div>
+					</div>
+
+					<!-- Round finish grid -->
+					<div class="craps-round-finish-grid no-select" id="craps-round-finish-grid">
+
+						<div class="craps-round-finish-button" id="craps-next-round-button" onclick="startNextRound()">
+							Next round
+						</div>
+
+						<div id="craps-round-result"></div>
+
+						<div class="craps-round-finish-button" onclick="exitCrapsGame()">
+							Exit game
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="mainsection" id="random-quote-generator">
+		<div id="random-quote-title">RANDOM QUOTE GENERATOR</div>
+		<div id="random-quote-text"></div>
+		<div id="random-quote-author"></div>
+		<div id="new-random-quote" onclick="getNewRandomQuote()">NEW QUOTE</div>
+	</div>
+
+	<div class="mainsection" id="stock-analysis-dashboard">
+		<div id="root"></div>
+
+	</div>
+</body>
+
+</html>
+
+<style>
+	* {
+		box-sizing: border-box;
+		font-family: "Bitcount Grid Double", system-ui;
+	}
+
+	.main-section {
+		width: 100vw;
+		height: 100vh;
+		border: solid white 1px;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+
+	.misc-section {
+		width: 100vw;
+		padding: 25px;
+	}
+
+	.text-block-container {
+		width: 65%;
+		margin: 0 auto;
+	}
+
+	@media screen and (max-width: 480px) {
+		.text-block-container {
+			width: 100%;
+			margin: 0 auto;
+		}
+	}
+</style>
+
+<script src="./scripts/crapsgame.js"></script>
+<script src="./scripts/randomQuoteGenerator.js" defer></script>
+
+<script>
+	function makeDreamComeThrough() {
+		alert("Dream has come througgh")
+		document.body.style.background = "url(https://tse2.mm.bing.net/th/id/OIP.GfXiV9Ev1s1NPCobIC7WwAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3)"
+		document.getElementById("title").style.visibility = "hidden";
+	}
+
+
+</script>
+
+
+<!-- <div id="root"></div> -->

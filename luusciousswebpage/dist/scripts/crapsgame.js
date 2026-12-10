@@ -49,25 +49,34 @@ const crapsElements = {
     oddButton: document.getElementById("ODD")
 }
 
-function registerCrapsPlayer(){
-		gameState.username = crapsElements.usernameInput.value
+async function registerCrapsPlayer() {
+    gameState.username = crapsElements.usernameInput.value
 
-        //Username validation check
-        let firstCharIsDigitRegex = /^[0-9]|[^a-zA-Z0-9_]/g
-        if (gameState.username.length < 5 || firstCharIsDigitRegex.test(gameState.username)){
-            alert("Username must be at least 5 characters long, alphanumeric only, no spaces and cannot start with a number")
-        } else {
-            removeRegistrationPane()
-            showMainGameSection()
-            setUpFirstRound()
-        } 
-	}
+    // Username validation check
+    let firstCharIsDigitRegex = /^[0-9]|[^a-zA-Z0-9_]/g
 
-function removeRegistrationPane(){
-            document.getElementById(crapsRegistrationPane).style.display = "none"
-    } 
+    if (gameState.username.length < 5 || firstCharIsDigitRegex.test(gameState.username)) {
+        alert("Username must be at least 5 characters long, alphanumeric only, no spaces and cannot start with a number")
+        return
+    }
 
-function showMainGameSection(){
+    removeRegistrationPane()
+    showMainGameSection()
+
+    try {
+        await window.loadDiceRenderer()
+        setUpFirstRound()
+    } catch (error) {
+        console.error("Failed to load dice renderer:", error)
+        alert("Failed to load the dice game. Please refresh the page and try again.")
+    }
+}
+
+function removeRegistrationPane() {
+    document.getElementById(crapsRegistrationPane).style.display = "none"
+}
+
+function showMainGameSection() {
     document.getElementById(crapsMainSection).style.display = "block";
 
     // Give the browser a moment to calculate the new dimensions
@@ -78,34 +87,35 @@ function showMainGameSection(){
     });
 }
 
-function setUpFirstRound(){
-            crapsElements.statsUsername.textContent = gameState.username
-            gameState.money = GAME_SETTINGS.startingMoney
-            gameState.rounds = GAME_SETTINGS.startingRounds
-            gameState.betAmount = GAME_SETTINGS.minimumBet
-            setMoney(gameState.money)
-            setRounds(gameState.rounds)
-            betEven()
-            setBetAmount(gameState.betAmount)
-    }
+function setUpFirstRound() {
+    crapsElements.statsUsername.textContent = gameState.username
+    gameState.money = GAME_SETTINGS.startingMoney
+    gameState.rounds = GAME_SETTINGS.startingRounds
+    gameState.betAmount = GAME_SETTINGS.minimumBet
+    setMoney(gameState.money)
+    setRounds(gameState.rounds)
+    betEven()
+    setBetAmount(gameState.betAmount)
+}
 
-function setMoney(money){
-            crapsElements.statsMoney.innerHTML = money
-    }
+function setMoney(money) {
+    crapsElements.statsMoney.innerHTML = money
+}
 
-function setRounds(rounds){
-            crapsElements.statsRounds.innerHTML = rounds    }
+function setRounds(rounds) {
+    crapsElements.statsRounds.innerHTML = rounds
+}
 
-function betEven(){
-            chooseBet(BETS.EVEN)
-    }
+function betEven() {
+    chooseBet(BETS.EVEN)
+}
 
-function betOdd(){
-            chooseBet(BETS.ODD)
-    }
+function betOdd() {
+    chooseBet(BETS.ODD)
+}
 
 
- function chooseBet(bet) {
+function chooseBet(bet) {
 
     if (gameState.roundInProgress) {
         return
@@ -125,7 +135,7 @@ function betOdd(){
     otherButton.style.backgroundColor = "transparent"
 }
 
-function increaseBet(){
+function increaseBet() {
 
     if (gameState.roundInProgress) {
         return
@@ -139,7 +149,7 @@ function increaseBet(){
     setBetAmount(newBetAmount)
 }
 
-function decreaseBet(){
+function decreaseBet() {
 
     if (gameState.roundInProgress) {
         return
@@ -153,7 +163,7 @@ function decreaseBet(){
     setBetAmount(newBetAmount)
 }
 
-function setBetAmount(betAmount){
+function setBetAmount(betAmount) {
 
     if (!gameState.canChangeBet) {
         return
@@ -164,7 +174,7 @@ function setBetAmount(betAmount){
     document.getElementById(crapsUserBetAmount).innerHTML = "$" + betAmount
 }
 
-window.addEventListener("diceRolled", function(event){
+window.addEventListener("diceRolled", function (event) {
 
     const { dice, total } = event.detail
 
@@ -173,7 +183,7 @@ window.addEventListener("diceRolled", function(event){
     gameState.roundInProgress = false
 })
 
-function processDiceRoll(dice, total){
+function processDiceRoll(dice, total) {
 
     console.log("Dice:", dice)
     console.log("Total:", total)
@@ -238,7 +248,7 @@ if (rollDiceButton) {
     console.error("Roll Dice button not found!");
 }
 
-function showRoundResult(playerWon){
+function showRoundResult(playerWon) {
 
     const roundResult = crapsElements.roundResult
     const nextRoundButton = crapsElements.nextRoundButton
@@ -267,13 +277,13 @@ function showRoundResult(playerWon){
     showRoundFinishGrid()
 }
 
-function showRoundFinishGrid(){
+function showRoundFinishGrid() {
 
     crapsElements.bettingGrid.style.display = "none"
     crapsElements.roundFinishGrid.style.display = "grid"
 }
 
-function startNextRound(){
+function startNextRound() {
 
     // Unlock betting
     gameState.canChangeBet = true
@@ -292,7 +302,7 @@ function startNextRound(){
     crapsElements.rollButton.style.display = "block"
 }
 
-function exitCrapsGame(){
+function exitCrapsGame() {
 
     // Show final game summary
     alert(

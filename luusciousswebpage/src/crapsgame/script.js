@@ -1,6 +1,6 @@
-import * as THREE from "https://esm.sh/three";
-import { RoundedBoxGeometry } from "https://esm.sh/three/addons/geometries/RoundedBoxGeometry.js";
-import * as CANNON from "https://esm.sh/cannon-es";
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import * as CANNON from "cannon-es";
 
 console.log("🔥 SCRIPT.JS IS LOADING");
 // --- 全域變數設定 ---
@@ -42,9 +42,9 @@ function init() {
     );
 
     console.log(
-    "Dice container:",
-    diceAnimationContainer.clientWidth,
-    diceAnimationContainer.clientHeight
+        "Dice container:",
+        diceAnimationContainer.clientWidth,
+        diceAnimationContainer.clientHeight
     );
 
     const aspect =
@@ -56,42 +56,42 @@ function init() {
     camera.lookAt(0, 0, 0);
     // 渲染器設定
     renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true
-});
+        antialias: true,
+        alpha: true
+    });
 
-const diceContainer = document.getElementById(
-    "craps-roll-dice-animation-container"
-);
+    const diceContainer = document.getElementById(
+        "craps-roll-dice-animation-container"
+    );
 
-if (!diceContainer) {
-    console.error("Dice animation container not found!");
-    return;
-}
+    if (!diceContainer) {
+        console.error("Dice animation container not found!");
+        return;
+    }
 
-console.log(
-    "Dice container:",
-    diceContainer.clientWidth,
-    diceContainer.clientHeight
-);
+    console.log(
+        "Dice container:",
+        diceContainer.clientWidth,
+        diceContainer.clientHeight
+    );
 
-renderer.setSize(
-    diceContainer.clientWidth,
-    diceContainer.clientHeight
-);
+    renderer.setSize(
+        diceContainer.clientWidth,
+        diceContainer.clientHeight
+    );
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-renderer.domElement.style.position = "absolute";
-renderer.domElement.style.top = "0";
-renderer.domElement.style.left = "0";
-renderer.domElement.style.width = "100%";
-renderer.domElement.style.height = "100%";
-renderer.domElement.style.display = "block";
-renderer.domElement.style.zIndex = "2";
-renderer.domElement.style.pointerEvents = "none";
+    renderer.domElement.style.position = "absolute";
+    renderer.domElement.style.top = "0";
+    renderer.domElement.style.left = "0";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.zIndex = "2";
+    renderer.domElement.style.pointerEvents = "none";
 
-diceContainer.appendChild(renderer.domElement);
+    diceContainer.appendChild(renderer.domElement);
     // 2. Cannon.js 物理世界設定
     world = new CANNON.World();
     world.gravity.set(0, -40, 0); // 重力向下
@@ -139,38 +139,38 @@ function updateMousePosition(e) {
     }
     // 轉換為標準化設備座標 (NDC) -1 到 +1
     const diceAnimationContainer = document.getElementById(
-    "craps-roll-dice-animation-container"
+        "craps-roll-dice-animation-container"
     );
 
     const rect = diceAnimationContainer.getBoundingClientRect();
 
     mouse.x = ((x - rect.left) / rect.width) * 2 - 1;
     mouse.y = -((y - rect.top) / rect.height) * 2 + 1;
+}
+function onInputStart(e) {
+
+    // Ignore anything that isn't inside the dice canvas
+    if (!renderer || !renderer.domElement.contains(e.target)) {
+        return;
     }
-    function onInputStart(e) {
 
-        // Ignore anything that isn't inside the dice canvas
-        if (!renderer || !renderer.domElement.contains(e.target)) {
-            return;
-        }
+    if (e.preventDefault)
+        e.preventDefault();
 
-        if (e.preventDefault)
-            e.preventDefault();
+    isHolding = true;
+    needsResultCheck = false;
 
-        isHolding = true;
-        needsResultCheck = false;
+    if (uiResult)
+        uiResult.classList.remove("show");
 
-        if (uiResult)
-            uiResult.classList.remove("show");
+    updateMousePosition(e);
 
-        updateMousePosition(e);
-
-        diceObjects.forEach(obj => {
-            obj.body.wakeUp();
-            obj.spinOffset = Math.random() * 100;
-            obj.isReturning = false;
-        });
-    }
+    diceObjects.forEach(obj => {
+        obj.body.wakeUp();
+        obj.spinOffset = Math.random() * 100;
+        obj.isReturning = false;
+    });
+}
 function onInputMove(e) {
     if (!isHolding)
         return;
@@ -182,7 +182,7 @@ function onInputEnd(e) {
     if (!isHolding)
         return;
     isHolding = false;
-     // 放開滑鼠，執行擲骰邏輯
+    // 放開滑鼠，執行擲骰邏輯
 }
 // --- 物理與物體建立 ---
 function createPhysicsWalls(material) {
@@ -352,7 +352,7 @@ function applyThrowForce(body) {
     const zDist = -body.position.z;
     // 根據距離施加反向力道，加上隨機擾動
     body.velocity.set(xDist * 1.5 + (Math.random() - 0.5) * 15, -15 - Math.random() * 10, // 向下丟
-    zDist * 1.5 + (Math.random() - 0.5) * 15);
+        zDist * 1.5 + (Math.random() - 0.5) * 15);
     // 隨機旋轉力道
     body.angularVelocity.set((Math.random() - 0.5) * 35, (Math.random() - 0.5) * 35, (Math.random() - 0.5) * 35);
 }
@@ -381,7 +381,7 @@ function calculateResult() {
         details.push(resultValue);
     });
     if (uiTotal)
-    uiTotal.innerText = total;
+        uiTotal.innerText = total;
 
     if (uiDetail)
         uiDetail.innerText = details.length > 1 ? `(${details.join(" + ")})` : "";
